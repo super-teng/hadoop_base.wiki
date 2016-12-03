@@ -1,0 +1,9 @@
+压缩文件：CompressionCodec 通过参数传的压缩类型，通过反射的方式获取到指定压缩格式的codec，之后通过codec创建要压缩的数据流，对指定数据流进行压缩。
+
+解压缩文件：通过CompressionFactory 这个工厂类获取到指定的文件名称，根据名称的后缀名来进行压缩，获取到指定的压缩对象codec之后对指定的输入流进行解压缩。
+
+多次压缩或解压缩：多次压缩或解压缩考虑到性能上的消耗，我们使用compressionPool类来进行多次压缩或解压缩，在创建指定流的时候创建一个compress对象，之后加入这个对象到压缩过程当中去，这样可以有效的减少压缩时的压力。
+
+mapreduce中的压缩和解压缩：我们mapReduce过程当中读取的部分都是自动进行解压缩的。而压缩的部分在reduce过程中我们是通过FileOutputFormat.setCompressOut(job,true);开启压缩。FileOutputFormat.setCompressOutClass(job,指定的压缩class)，就可以开启压缩了
+
+在mapper函数中进行压缩的话我们就在configuration中进行设置即可，通过conf.setCompressionMapOutput(true)开启压缩。conf.setOutputCompressionClass(指定的类名) 即可。
